@@ -35,8 +35,9 @@ cTtxtsubsPageMenu::~cTtxtsubsPageMenu()
 cTtxtsubsPageMenu::cTtxtsubsPageMenu()
   :cOsdMenu(tr("Subtitle Page Settings"), 30)
 {
+    LOCK_CHANNELS_READ;
     cDevice *device = cDevice::ActualDevice();
-    channel = Channels.GetByNumber(device->CurrentChannel());
+    channel = Channels->GetByNumber(device->CurrentChannel());
     setting = TtxtSubsChannelSettings.Get(channel);
     if (setting) {
        origPageMode = mPageMode = setting->PageMode();

@@ -29,12 +29,12 @@ class cTtxtSubsLiveReceiver : public cReceiver
 {
     private:
       cTsToPes tsToPesTeletext;
-      cChannel* _channel;
+      const cChannel* _channel;
       cVDRTtxtsubsHookListener* _hook;
     protected:
-        virtual void Receive(uchar *Data, int Length);
+        virtual void Receive(const uchar *Data, int Length);
     public:
-        cTtxtSubsLiveReceiver(cChannel* channel, cVDRTtxtsubsHookListener* hook);
+        cTtxtSubsLiveReceiver(const cChannel* channel, cVDRTtxtsubsHookListener* hook);
         virtual ~cTtxtSubsLiveReceiver();
 };
 

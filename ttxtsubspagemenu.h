@@ -29,7 +29,7 @@
 class cTtxtsubsPageMenu : public cOsdMenu 
 {
     private:
-        cChannel *channel;
+        const cChannel *channel;
         cTtxtSubsChannelSetting *setting;
         int mPageNumber;
         int mPageMode;

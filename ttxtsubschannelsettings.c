@@ -48,8 +48,9 @@ bool cTtxtSubsChannelSetting::Parse(const char *s)
       }
       else { // parse old format
         int sid;
+        LOCK_CHANNELS_READ;
         if (1 == sscanf(buffer, "%d", &sid)) {
-          for (cChannel *ch = Channels.First(); ch; ch = Channels.Next(ch)) {
+          for (const cChannel *ch = Channels->First(); ch; ch = Channels->Next(ch)) {
             if (!ch->GroupSep() && ch->Sid() == sid) {
               channelid=ch->GetChannelID();
               pagemode=PageMode;

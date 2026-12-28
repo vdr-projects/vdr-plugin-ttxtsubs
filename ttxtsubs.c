@@ -275,7 +275,8 @@ void cPluginTtxtsubs::Housekeeping(void)
 
 const char *cPluginTtxtsubs::MainMenuEntry(void)
 {
-  bool haveChannel = Channels.GetByNumber(cDevice::ActualDevice()->CurrentChannel()) != NULL;
+  LOCK_CHANNELS_READ;
+  bool haveChannel = Channels->GetByNumber(cDevice::ActualDevice()->CurrentChannel()) != NULL;
   switch(globals.mMainMenuEntry) {
   case 1:
     if(globals.mRealDoDisplay)
@@ -349,7 +350,8 @@ void cPluginTtxtsubs::ChannelSwitch(const cDevice *Device, int ChannelNumber
     DELETENULL(mLiveReceiver);
     if (!Device->Replaying() && !Device->Transferring())
     {
-      cChannel* channel = Channels.GetByNumber(ChannelNumber);
+      LOCK_CHANNELS_READ;
+      const cChannel* channel = Channels->GetByNumber(ChannelNumber);
       if (channel && channel->Tpid())
       {
         mLiveReceiver = new cTtxtSubsLiveReceiver(channel, this);
